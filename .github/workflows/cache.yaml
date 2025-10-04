@@ -1,0 +1,45 @@
+name: prime-cache-5134068
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  cache-job:
+    name: Cache Dependencies
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Cache Python dependencies
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: cache-5134068
+
+      - id: prime-cache-5134068
+        name: prime-cache-5134068
+        run: |
+          if [ "${{ steps.cache.outputs.cache-hit }}" = 'true' ]; then
+            echo "Cache hit"
+          else
+            echo "Cache miss"
+          fi
+
+      - name: Install dependencies from requirements.txt
+        run: |
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          else
+            echo "No requirements.txt found, skipping installation."
+          fi
